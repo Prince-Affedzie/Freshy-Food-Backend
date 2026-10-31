@@ -162,6 +162,7 @@ app.use('/api',  guestOrderRouter)
 app.use('/api',  vendorRouter)
 
 app.use('/api', authLimiter, authRouter)
+app.use('/api',  userRoute)
 
 // Chat — dedicated limiter
 app.use('/api',  chatRoute)
@@ -176,7 +177,6 @@ app.use('/api',  uploadRouter)
 app.use('/api',  packagerouter)
 
 app.use('/api',  orderrouter)
-app.use('/api',  userRoute)
 app.use('/api',  moderationRoute)
 app.use('/api',  userActionRouter)
 app.use('/api',  paymentRoute)
