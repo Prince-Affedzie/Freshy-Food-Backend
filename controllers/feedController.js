@@ -89,8 +89,8 @@ const createFeedPost = async (req, res) => {
 // ─── Get feed (personalized by campus) ────────────────────────────────────
 const getFeed = async (req, res) => {
   try {
-    const { type, author, campus, page = 1, limit = 20, sort = 'trending' } = req.query;
-    const userCampus = req.user?.campus || 'UG';
+    const { type, author, page = 1, limit = 20, sort = 'trending' } = req.query;
+    
     
     const query = { status: 'approved' };
     
@@ -99,24 +99,22 @@ const getFeed = async (req, res) => {
     if (author) {
       query.author = author;
     }
-    
-    if (campus) {
-      query.campus = { $in: [campus, 'ALL'] };
-    } else {
-      query.campus = { $in: [userCampus, 'ALL'] };
-    }
 
     let sortOption = { createdAt: -1 };
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
+    const skip = (parsedPage - 1) * parsedLimit;
 
-    const posts = await FeedPost.find(query)
-      .sort(sortOption)
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit))
-      .populate('author', 'role firstName lastName profileImage campus')
-      .populate('linkedProduct', 'name price images')
-      .lean();
-
-    const total = await FeedPost.countDocuments(query);
+const [posts, total] = await Promise.all([
+  FeedPost.find(query)
+    .sort(sortOption)
+    .skip(skip)
+    .limit(parsedLimit)
+    .populate('author', 'role firstName lastName profileImage campus')
+    .populate('linkedProduct', 'name price images')
+    .lean(),
+  FeedPost.countDocuments(query),
+]);
 
     res.json({
       success: true,
