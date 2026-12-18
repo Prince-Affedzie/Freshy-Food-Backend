@@ -26,6 +26,8 @@ const sendSMS = async (phoneNumber, message) => {
       sender_id: SENDER_ID,
     });
 
+    console.log(response)
+
     return { success: true, data: response.data };
   } catch (error) {
     console.error("SMS Error:", error.response?.data || error.message);
