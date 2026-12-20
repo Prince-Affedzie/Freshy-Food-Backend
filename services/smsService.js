@@ -96,7 +96,7 @@ const sendSMS = async (phoneNumber, message) => {
     };
 
   } catch (error) {
-    console.error("Moolre SMS Error:", {
+    console.error("Moolre SMS Error: ", {
       message: error.message,
       response: error.response?.data,
     });
