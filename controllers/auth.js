@@ -3,12 +3,7 @@ const axios = require("axios");
 const crypto = require("crypto");
 const User = require('../model/User')
 const redis = require("../config/redis");
-
-const NALO_KEY = process.env.NALO_API_KEY;
-const BULK_SMS_API_KEY = process.env.BULK_SMS_API_KEY
-const SENDER_ID = "CediMart";
-
-
+const {sendSMS} = require("../services/smsService");
 
 
 const formatPhoneNumber = (phone) => {
@@ -70,16 +65,8 @@ const sendOTP = async (req, res) => {
 
     const message = templates[Math.floor(Math.random() * templates.length)];
 
-    const response = await axios.post(
-      "https://sms.nalosolutions.com/smsbackend/Resl_Nalo/send-message/",
-      {
-        key: NALO_KEY,
-        msisdn: formattedPhone,
-        message,
-        sender_id: SENDER_ID,
-      }
-    );
-    console.log("NALO Response:", response.data);
+    const response = await sendSMS(formattedPhone,message)
+    console.log("Response:", response.data);
     res.status(200).json({ success: true, message: "OTP sent" });
   } catch (error) {
     await redis.del(redisKey);
