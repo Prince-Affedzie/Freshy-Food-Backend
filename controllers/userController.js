@@ -318,6 +318,21 @@ const logout = async (req, res) => {
   }
 };
 
+const fetchUser = async(req,res)=>{
+  try{
+    const Id = req.params
+    const user = await UserModel.findById(Id)
+    if(!user){
+      res.status(404).json({message:"User not found"})
+    }
+    res.status(200).json(user)
+
+  }catch(err){
+    console.log(error)
+    res.status(500).json({message:"Internal Server Error"})
+  }
+}
+
 
 const updateUser = async(req,res)=>{
     try{
@@ -592,7 +607,7 @@ const getMyFollowingIds = async (req, res) => {
 
 
 module.exports = {signUp,login,vendor_login,logout,updateUser,deleteAccount,markNotificationAsRead,signUpByGoogle,google_login,appleSignUpOrLogin,
-    getNotifications,deleteBulkNotification,updatePushToken,deleteNotification,
+    getNotifications,deleteBulkNotification,updatePushToken,deleteNotification,fetchUser,
     createNotification,followUser,getFollowers,getFollowing,getMyFollowingIds}
 
 
