@@ -537,7 +537,7 @@ const getFollowers = async (req, res) => {
     const userId = req.params.id || req.user.id;
 
     const user = await User.findById(userId)
-      .populate('followers', 'firstName lastName profileImage campus')
+      .populate('followers', 'firstName lastName profileImage _id')
       .slice('followers', [(page - 1) * limit, page * limit])
       .lean();
 
@@ -567,7 +567,7 @@ const getFollowing = async (req, res) => {
     const userId = req.params.id || req.user.id;
 
     const user = await User.findById(userId)
-      .populate('following', 'firstName lastName profileImage campus')
+      .populate('following', 'firstName lastName profileImage _id')
       .slice('following', [(page - 1) * limit, page * limit])
       .lean();
 
