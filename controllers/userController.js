@@ -321,14 +321,14 @@ const logout = async (req, res) => {
 const fetchUser = async(req,res)=>{
   try{
     const Id = req.params
-    const user = await UserModel.findById(Id)
+    const user = await User.findById(Id)
     if(!user){
       res.status(404).json({message:"User not found"})
     }
     res.status(200).json(user)
 
   }catch(err){
-    console.log(error)
+    console.log(err)
     res.status(500).json({message:"Internal Server Error"})
   }
 }
@@ -537,7 +537,7 @@ const getFollowers = async (req, res) => {
     const userId = req.params.id || req.user.id;
 
     const user = await User.findById(userId)
-      .populate('followers', 'firstName lastName profileImage _id')
+      .populate('followers', 'firstName lastName profileImage _id role')
       .slice('followers', [(page - 1) * limit, page * limit])
       .lean();
 
@@ -567,7 +567,7 @@ const getFollowing = async (req, res) => {
     const userId = req.params.id || req.user.id;
 
     const user = await User.findById(userId)
-      .populate('following', 'firstName lastName profileImage _id')
+      .populate('following', 'firstName lastName profileImage _id role')
       .slice('following', [(page - 1) * limit, page * limit])
       .lean();
 
