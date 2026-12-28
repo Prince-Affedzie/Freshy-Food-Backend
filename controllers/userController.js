@@ -320,8 +320,8 @@ const logout = async (req, res) => {
 
 const fetchUser = async(req,res)=>{
   try{
-    const Id = req.params
-    const user = await User.findById(Id)
+    const userId = req.params.userId
+    const user = await User.findById(userId)
     if(!user){
       res.status(404).json({message:"User not found"})
     }
